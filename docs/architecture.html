@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --page: #0c0b09; --surface: #15130f; --raised: #1d1a16; --line: #3a332a;
+    --gold: #e2c48c; --gold-deep: #b8925a; --text: #f1ece2; --muted: #a59a88; --faint: #7c7264;
+    --blue: #6ea8d8; --green: #8fbf7a; --red: #e3607f; --orange: #e08a4a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 2400px; background: var(--page); color: var(--text);
+    font-family: 'Segoe UI', system-ui, sans-serif; font-size: 19px; line-height: 1.42;
+    padding: 56px 64px 60px;
+  }
+  header { display: flex; align-items: center; gap: 30px; margin-bottom: 40px; }
+  header img { height: 132px; }
+  header h1 { font-family: Georgia, 'Times New Roman', serif; font-size: 60px; font-weight: 600; color: var(--gold); letter-spacing: .5px; }
+  header p { color: var(--muted); font-size: 23px; margin-top: 4px; }
+  header .url { margin-left: auto; text-align: right; color: var(--muted); font-size: 18px; }
+  header .url b { display: block; color: var(--gold); font-size: 21px; font-weight: 600; }
+
+  section { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 26px 30px 30px; margin-bottom: 28px; }
+  h2 { font-size: 15px; letter-spacing: 2.4px; text-transform: uppercase; color: var(--gold-deep); font-weight: 700; margin-bottom: 18px; display: flex; align-items: center; gap: 12px; }
+  h2::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+
+  .flow { display: flex; align-items: stretch; }
+  .box { background: var(--raised); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; flex: 1; min-width: 0; }
+  .box h3 { font-size: 21px; font-weight: 650; margin-bottom: 4px; display: flex; align-items: center; gap: 10px; }
+  .box .file { font-family: Consolas, monospace; font-size: 15px; color: var(--gold); opacity: .85; margin-bottom: 8px; }
+  .box ul { list-style: none; color: var(--muted); font-size: 17px; }
+  .box li { padding-left: 16px; position: relative; margin-top: 3px; }
+  .box li::before { content: ''; position: absolute; left: 2px; top: 10px; width: 5px; height: 5px; border-radius: 50%; background: var(--gold-deep); }
+  .box li b { color: var(--text); font-weight: 600; }
+  .num { width: 34px; height: 34px; border-radius: 50%; background: var(--gold); color: #1d1609; font-weight: 800; font-size: 18px; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+  .arrow { width: 48px; flex: none; display: flex; align-items: center; justify-content: center; }
+  .arrow svg { width: 40px; height: 22px; }
+  .ext { border-style: dashed; border-color: #5a6f86; background: #141a20; }
+  .ext h3 { color: var(--blue); }
+  .db { border-color: #4d6a44; background: #151b13; }
+  .db h3 { color: var(--green); }
+  .eng { border-color: #7a5b33; background: #1f1810; }
+  .eng h3 { color: var(--gold); }
+  .tag { font-size: 13px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; padding: 3px 9px; border-radius: 99px; margin-left: auto; }
+  .tag.net { background: #1c2a38; color: var(--blue); }
+  .tag.local { background: #1d2a18; color: var(--green); }
+  .tag.build { background: #2a2216; color: var(--gold); }
+
+  .cols { display: grid; grid-template-columns: 1fr 1.25fr 1.15fr; gap: 28px; }
+  .cols section { margin-bottom: 0; }
+
+  /* vertical flowcharts */
+  .vflow { display: flex; flex-direction: column; align-items: stretch; }
+  .vflow .box { flex: none; }
+  .down { height: 34px; display: flex; justify-content: center; }
+  .down svg { width: 22px; height: 34px; }
+  .loop { position: relative; }
+  .step { font-size: 17px; }
+
+  /* decision rows */
+  .dec { display: grid; grid-template-columns: 1fr 64px 190px; align-items: center; }
+  .q { background: #221d16; border: 1.5px solid var(--gold-deep); border-radius: 12px; padding: 11px 16px; font-size: 17px; position: relative; }
+  .q::before { content: '◆'; color: var(--gold); margin-right: 8px; font-size: 14px; }
+  .yes { display: flex; align-items: center; justify-content: center; position: relative; }
+  .yes span { position: absolute; top: -18px; font-size: 13px; color: var(--green); font-weight: 700; letter-spacing: 1px; }
+  .yes svg { width: 56px; height: 18px; }
+  .grade { display: flex; align-items: center; gap: 10px; background: var(--raised); border: 1px solid var(--line); border-radius: 99px; padding: 7px 14px 7px 8px; font-weight: 650; font-size: 17px; }
+  .ic { width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 14px; flex: none; }
+  .no { height: 26px; display: flex; align-items: center; padding-left: 28px; color: var(--red); font-size: 13px; font-weight: 700; letter-spacing: 1px; gap: 8px; }
+  .no svg { width: 16px; height: 26px; }
+  .thresholds { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 4px; }
+  .thr { background: var(--raised); border: 1px solid var(--line); border-radius: 12px; padding: 9px 8px; text-align: center; font-size: 14px; color: var(--muted); }
+  .thr .ic { margin: 0 auto 5px; }
+  .thr b { display: block; color: var(--text); font-size: 15px; }
+  .formula { margin-top: 16px; background: #100f0c; border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; font-family: Consolas, monospace; font-size: 15px; color: var(--muted); }
+  .formula b { color: var(--gold); font-weight: 400; }
+
+  .features { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .features .box h3 { font-size: 19px; }
+  .note { margin-top: 18px; display: flex; gap: 22px; }
+  .note .box { display: flex; gap: 16px; align-items: flex-start; }
+  .legend { display: flex; gap: 26px; color: var(--muted); font-size: 16px; margin-top: 6px; }
+  .legend i { display: inline-block; width: 22px; height: 14px; border-radius: 4px; margin-right: 8px; vertical-align: -2px; }
+  footer { color: var(--faint); font-size: 15px; text-align: center; margin-top: 26px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <marker id="h" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e2c48c"/></marker>
+    <marker id="hg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8fbf7a"/></marker>
+    <marker id="hr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e3607f"/></marker>
+  </defs>
+</svg>
+
+<header>
+  <img src="logo-ink.png" id="logo" alt="">
+  <div>
+    <h1>Chess Insights — How It Works</h1>
+    <p>Architecture &amp; data flow of a fully in-browser chess analyser for Chess.com and Lichess</p>
+  </div>
+  <div class="url"><b>chess-insights-beta.vercel.app</b>Next.js 16 · React 19 · TypeScript · Stockfish 19 (WASM)</div>
+</header>
+
+<!-- 0. BUILD -->
+<section>
+  <h2>0 · Build &amp; hosting — once per deploy</h2>
+  <div class="flow">
+    <div class="box"><h3>Source code <span class="tag build">build</span></h3><div class="file">app/ · components/ · lib/</div>
+      <ul><li>Next.js App Router, one client-side page</li><li>chess.js for move rules, react-chessboard for the board, Recharts for charts</li></ul></div>
+    <div class="arrow"><svg><line x1="2" y1="11" x2="36" y2="11" stroke="#e2c48c" stroke-width="2.5" marker-end="url(#h)"/></svg></div>
+    <div class="box eng"><h3>scripts/setup.mjs <span class="tag build">prebuild</span></h3><div class="file">npm run build → prebuild</div>
+      <ul><li>Copies <b>Stockfish 19 lite</b> (.js + .wasm) into public/engine</li><li>Builds <b>openings.json</b>: every named opening position (ECO + name) from lichess-org/chess-openings (CC0)</li></ul></div>
+    <div class="arrow"><svg><line x1="2" y1="11" x2="36" y2="11" stroke="#e2c48c" stroke-width="2.5" marker-end="url(#h)"/></svg></div>
+    <div class="box"><h3>next build <span class="tag build">static</span></h3><div class="file">static HTML + JS bundles</div>
+      <ul><li>No server code, no database, no API routes</li><li>Icons, Open Graph image, logo</li></ul></div>
+    <div class="arrow"><svg><line x1="2" y1="11" x2="36" y2="11" stroke="#e2c48c" stroke-width="2.5" marker-end="url(#h)"/></svg></div>
+    <div class="box ext"><h3>Vercel CDN <span class="tag net">hosting</span></h3><div class="file">vercel --prod</div>
+      <ul><li>Serves the static files worldwide</li><li>The browser downloads the app once — everything after runs on the user's device</li></ul></div>
+  </div>
+</section>
+
+<!-- 1. MAIN PIPELINE -->
+<section>
+  <h2>Main pipeline — what happens when you use it</h2>
+  <div class="flow">
+    <div class="box"><h3><span class="num">1</span>Connect account</h3><div class="file">app/page.tsx · lib/sync.ts</div>
+      <ul><li>Enter a <b>Chess.com</b> and/or <b>Lichess</b> username</li><li>importAccount() fetches ratings, profile and games</li><li>"Sync" later pulls only new games</li></ul></div>
+    <div class="arrow"><svg><line x1="2" y1="11" x2="36" y2="11" stroke="#e2c48c" stroke-width="2.5" marker-end="url(#h)"/></svg></div>
+    <div class="box ext"><h3><span class="num">2</span>Public APIs <span class="tag net">network</span></h3><div class="file">lib/chesscom.ts · lib/lichess.ts · lib/profile.ts</div>
+      <ul><li><b>api.chess.com/pub/player/…</b> — monthly game archives, ratings, avatar</li><li><b>lichess.org/api</b> — games (NDJSON stream), ratings</li><li>toGame() normalises both into one Game shape (PGN moves, clocks, ratings, result)</li></ul></div>
+    <div class="arrow"><svg><line x1="2" y1="11" x2="36" y2="11" stroke="#e2c48c" stroke-width="2.5" marker-end="url(#h)"/></svg></div>
+    <div class="box db"><h3><span class="num">3</span>IndexedDB <span class="tag local">on device</span></h3><div class="file">lib/store.ts · db "chess-insights"</div>
+      <ul><li><b>accounts</b> — username, ratings, all games</li><li><b>analyses</b> — per-game evaluations, grades, accuracy (versioned; old ones re-graded in the background)</li><li>Survives reloads; nothing is uploaded</li></ul></div>
+    <div class="arrow"><svg><line x1="2" y1="11" x2="36" y2="11" stroke="#e2c48c" stroke-width="2.5" marker-end="url(#h)"/></svg></div>
+    <div class="box eng"><h3><span class="num">4</span>Engine analysis <span class="tag local">on device</span></h3><div class="file">lib/useAnalyzer.ts · lib/engine.ts</div>
+      <ul><li>Stockfish runs in a <b>Web Worker</b> (UCI protocol)</li><li>Every position of the game is searched; MultiPV 2 gives best <b>and</b> second-best line</li><li>Queue: analyse one game or hundreds in a batch</li></ul></div>
+    <div class="arrow"><svg><line x1="2" y1="11" x2="36" y2="11" stroke="#e2c48c" stroke-width="2.5" marker-end="url(#h)"/></svg></div>
+    <div class="box"><h3><span class="num">5</span>Grade every move</h3><div class="file">lib/analysis.ts</div>
+      <ul><li>Evaluation → <b>win chance</b> for the mover</li><li>Drop in win chance → grade (see flowchart below)</li><li>Accuracy per move &amp; per game → game rating</li></ul></div>
+    <div class="arrow"><svg><line x1="2" y1="11" x2="36" y2="11" stroke="#e2c48c" stroke-width="2.5" marker-end="url(#h)"/></svg></div>
+    <div class="box"><h3><span class="num">6</span>Insights &amp; tools</h3><div class="file">components/*.tsx</div>
+      <ul><li>Dashboard, Game Review, Openings, Patterns, Progress, Repertoire, Training, Opponent prep</li><li>All computed live from games + analyses</li></ul></div>
+  </div>
+</section>
+
+<!-- DETAIL COLUMNS -->
+<div class="cols">
+  <!-- engine loop -->
+  <section>
+    <h2>4 · Engine loop (per game)</h2>
+    <div class="vflow">
+      <div class="box step"><h3 style="font-size:18px">Replay the game with chess.js</h3><ul><li>Positions (FEN) before &amp; after every move, UCI + SAN of each move</li></ul></div>
+      <div class="down"><svg><line x1="11" y1="2" x2="11" y2="28" stroke="#e2c48c" stroke-width="2.5" marker-end="url(#h)"/></svg></div>
+      <div class="box eng step"><h3 style="font-size:18px">For each position → Stockfish worker</h3>
+        <ul><li><b>setoption MultiPV 2</b> · position fen … · go depth N</li><li>Parses "info … multipv k score cp|mate"</li><li>Returns { cp | mate, best, second }</li></ul></div>
+      <div class="down"><svg><line x1="11" y1="2" x2="11" y2="28" stroke="#e2c48c" stroke-width="2.5" marker-end="url(#h)"/></svg></div>
+      <div class="box step"><h3 style="font-size:18px">Progress bar</h3><ul><li>"Analyzing game 3 of 40 (position 18 of 72)"</li></ul></div>
+      <div class="down"><svg><line x1="11" y1="2" x2="11" y2="28" stroke="#e2c48c" stroke-width="2.5" marker-end="url(#h)"/></svg></div>
+      <div class="box step"><h3 style="font-size:18px">Opening book check</h3><ul><li>openings.json (by position) marks the last book move in the first 30 plies</li></ul></div>
+      <div class="down"><svg><line x1="11" y1="2" x2="11" y2="28" stroke="#e2c48c" stroke-width="2.5" marker-end="url(#h)"/></svg></div>
+      <div class="box step"><h3 style="font-size:18px">gradeAll() → GameAnalysis</h3><ul><li>Labels, accuracy, best move (SAN) for every ply</li></ul></div>
+      <div class="down"><svg><line x1="11" y1="2" x2="11" y2="28" stroke="#8fbf7a" stroke-width="2.5" marker-end="url(#hg)"/></svg></div>
+      <div class="box db step"><h3 style="font-size:18px">saveAnalysis() → IndexedDB</h3><ul><li>Instantly available to every page</li></ul></div>
+    </div>
+  </section>
+
+  <!-- grading -->
+  <section>
+    <h2>5 · How a move is graded</h2>
+    <div class="dec"><div class="q">Still in opening theory? (position in openings.json)</div><div class="yes"><span>YES</span><svg><line x1="2" y1="9" x2="50" y2="9" stroke="#8fbf7a" stroke-width="2.5" marker-end="url(#hg)"/></svg></div><div class="grade"><span class="ic" style="background:#a88865">≡</span>Book</div></div>
+    <div class="no"><svg><line x1="8" y1="1" x2="8" y2="21" stroke="#e3607f" stroke-width="2" marker-end="url(#hr)"/></svg>NO</div>
+    <div class="dec"><div class="q">Lost &lt; 2% win chance, still ≥ 45%, and sacrificed material?</div><div class="yes"><span>YES</span><svg><line x1="2" y1="9" x2="50" y2="9" stroke="#8fbf7a" stroke-width="2.5" marker-end="url(#hg)"/></svg></div><div class="grade"><span class="ic" style="background:#1baca6">!!</span>Brilliant</div></div>
+    <div class="no"><svg><line x1="8" y1="1" x2="8" y2="21" stroke="#e3607f" stroke-width="2" marker-end="url(#hr)"/></svg>NO</div>
+    <div class="dec"><div class="q">Engine's best move AND the only good one? (2nd-best ≥ 15% worse, not a plain recapture)</div><div class="yes"><span>YES</span><svg><line x1="2" y1="9" x2="50" y2="9" stroke="#8fbf7a" stroke-width="2.5" marker-end="url(#hg)"/></svg></div><div class="grade"><span class="ic" style="background:#5c8bb0">!</span>Great</div></div>
+    <div class="no"><svg><line x1="8" y1="1" x2="8" y2="21" stroke="#e3607f" stroke-width="2" marker-end="url(#hr)"/></svg>NO</div>
+    <div class="dec"><div class="q">Same as the engine's best move?</div><div class="yes"><span>YES</span><svg><line x1="2" y1="9" x2="50" y2="9" stroke="#8fbf7a" stroke-width="2.5" marker-end="url(#hg)"/></svg></div><div class="grade"><span class="ic" style="background:#81b64c">★</span>Best</div></div>
+    <div class="no"><svg><line x1="8" y1="1" x2="8" y2="21" stroke="#e3607f" stroke-width="2" marker-end="url(#hr)"/></svg>NO — grade by win chance lost</div>
+    <div class="thresholds">
+      <div class="thr"><span class="ic" style="background:#96bc4b">+</span><b>Excellent</b>&lt; 2%</div>
+      <div class="thr"><span class="ic" style="background:#8a9a7b">✓</span><b>Good</b>2 – 5%</div>
+      <div class="thr"><span class="ic" style="background:#d28e05">?!</span><b>Inaccuracy</b>5 – 10%</div>
+      <div class="thr"><span class="ic" style="background:#e76624">?</span><b>Mistake</b>10 – 15%</div>
+      <div class="thr"><span class="ic" style="background:#eb6263">??</span><b>Blunder</b>≥ 15%</div>
+    </div>
+    <div class="down" style="height:30px"><svg><line x1="11" y1="2" x2="11" y2="26" stroke="#e2c48c" stroke-width="2.5" marker-end="url(#h)"/></svg></div>
+    <div class="dec"><div class="q">Mistake/Blunder right after the opponent had handed over ≥ 10%?</div><div class="yes"><span>YES</span><svg><line x1="2" y1="9" x2="50" y2="9" stroke="#8fbf7a" stroke-width="2.5" marker-end="url(#hg)"/></svg></div><div class="grade"><span class="ic" style="background:#e3607f">✕</span>Miss</div></div>
+    <div class="formula">
+      win chance = <b>1 / (1 + e<sup>−0.00368 × centipawns</sup>)</b>  (mate = 0% / 100%)<br>
+      drop = mover's win chance before − after<br>
+      accuracy = 100 for Brilliant · Great · Best · Book, else falls with the drop<br>
+      game rating = 0.6 × (opp. rating + 25 × accuracy gap, capped ±500) + 0.4 × result performance
+    </div>
+  </section>
+
+  <!-- opponent bot -->
+  <section>
+    <h2>Opponent prep &amp; bot</h2>
+    <div class="vflow">
+      <div class="box ext step"><h3 style="font-size:18px">Opponent's games <span class="tag net">API</span></h3><ul><li>Same Chess.com / Lichess fetch, any username</li></ul></div>
+      <div class="down"><svg><line x1="11" y1="2" x2="11" y2="28" stroke="#e2c48c" stroke-width="2.5" marker-end="url(#h)"/></svg></div>
+      <div class="box step"><h3 style="font-size:18px">Build their profile</h3><div class="file">lib/opponent.ts</div>
+        <ul><li><b>buildBook</b> — what they play in each position, how often</li><li><b>buildStyle</b> — which pieces they move to which squares, per phase</li><li><b>errorRates</b> — how often they err in opening / middlegame / endgame</li><li><b>weakOpenings · weakLines</b> — where they score below their rating</li></ul></div>
+      <div class="down"><svg><line x1="11" y1="2" x2="11" y2="28" stroke="#e2c48c" stroke-width="2.5" marker-end="url(#h)"/></svg></div>
+      <div class="box step"><h3 style="font-size:18px">Scout report</h3><div class="file">components/ScoutReport.tsx</div><ul><li>"How they lose" · their lines as White / as Black → <b>Practise this line</b></li></ul></div>
+      <div class="down"><svg><line x1="11" y1="2" x2="11" y2="28" stroke="#e2c48c" stroke-width="2.5" marker-end="url(#h)"/></svg></div>
+      <div class="dec" style="grid-template-columns:1fr 64px 175px"><div class="q">Bot's turn: position in their book?</div><div class="yes"><span>YES</span><svg><line x1="2" y1="9" x2="50" y2="9" stroke="#8fbf7a" stroke-width="2.5" marker-end="url(#hg)"/></svg></div><div class="grade" style="font-size:15px;border-radius:12px">Play their move, weighted by frequency</div></div>
+      <div class="no"><svg><line x1="8" y1="1" x2="8" y2="21" stroke="#e3607f" stroke-width="2" marker-end="url(#hr)"/></svg>NO</div>
+      <div class="box eng step"><h3 style="font-size:18px">Stockfish candidates at their level</h3>
+        <ul><li>Depth by rating: <b>5</b> (&lt;900) · <b>7</b> (&lt;1400) · <b>9</b> (&lt;1900) · <b>11</b></li></ul></div>
+      <div class="down"><svg><line x1="11" y1="2" x2="11" y2="28" stroke="#e2c48c" stroke-width="2.5" marker-end="url(#h)"/></svg></div>
+      <div class="box step"><h3 style="font-size:18px">chooseMove() — human-like pick</h3>
+        <ul><li>Mate in 1 &amp; obvious recaptures: almost always found</li><li>With their phase error rate → a tempting mistake (captures, checks)</li><li>Otherwise a good move, favouring their habits</li></ul></div>
+    </div>
+  </section>
+</div>
+
+<!-- FEATURES -->
+<section style="margin-top:28px">
+  <h2>6 · Pages — what each one reads and computes</h2>
+  <div class="features">
+    <div class="box"><h3>Home dashboard</h3><div class="file">Dashboard · stats.ts · rating.ts</div><ul><li>Results, accuracy, W/D/L by time control</li><li><b>Rating outlook</b>: expected rating from results + move quality</li></ul></div>
+    <div class="box"><h3>Games &amp; Game Review</h3><div class="file">Games · Review · useExplorer.ts</div><ul><li>Board, eval bar, eval graph, grade icons</li><li><b>Try your own moves</b>: graded live, engine replies</li></ul></div>
+    <div class="box"><h3>Openings</h3><div class="file">Openings · openings.ts</div><ul><li>Opening names from the book</li><li>Score per opening &amp; move tree</li></ul></div>
+    <div class="box"><h3>Insights</h3><div class="file">Insights · stats.ts</div><ul><li>Errors by phase, time trouble</li><li>Results by hour, rating gap, game length</li></ul></div>
+    <div class="box"><h3>Patterns</h3><div class="file">Patterns · patterns.ts · material.ts</div><ul><li>Recurring mistake types</li><li>Traps you fall for</li></ul></div>
+    <div class="box"><h3>Progress</h3><div class="file">Progress · patterns.ts</div><ul><li>Weekly accuracy &amp; error trend</li></ul></div>
+    <div class="box"><h3>Repertoire</h3><div class="file">RepertoireCheck · repertoire.ts</div><ul><li>Paste your lines → where you left them in real games</li></ul></div>
+    <div class="box"><h3>Training</h3><div class="file">Training · Practice · MistakeReport</div><ul><li>Positions from <b>your own</b> mistakes — find the best move</li></ul></div>
+    <div class="box"><h3>Opponent</h3><div class="file">Opponent · ScoutReport · opponent.ts</div><ul><li>Scout report + bot that plays like them</li></ul></div>
+    <div class="box"><h3>Showcase</h3><div class="file">Showcase · ProfileHeader</div><ul><li>Best games, profile card, avatar</li></ul></div>
+  </div>
+  <div class="note">
+    <div class="box db"><span class="num" style="background:#8fbf7a">🔒</span><div><h3>Private by design</h3><ul><li>The only network calls are the <b>public</b> Chess.com / Lichess APIs and loading the app itself</li><li>Games, analyses and engine work never leave the browser — no accounts, no backend, no tracking</li></ul></div></div>
+    <div class="box eng"><span class="num">⚡</span><div><h3>Fast on big histories</h3><ul><li>500+ games: stale analyses re-graded in batches of 20 in the background, then saved</li><li>Charts and board squares memoised so stepping through moves stays instant</li></ul></div></div>
+  </div>
+  <div class="legend" style="margin-top:20px">
+    <span><i style="background:#141a20;border:1px dashed #5a6f86"></i>Network (public APIs / hosting)</span>
+    <span><i style="background:#151b13;border:1px solid #4d6a44"></i>Stored on the device</span>
+    <span><i style="background:#1f1810;border:1px solid #7a5b33"></i>Stockfish engine</span>
+    <span><i style="background:#221d16;border:1.5px solid #b8925a"></i>Decision</span>
+  </div>
+</section>
+
+<footer>Chess Insights · github.com/deba2k5/chess-insights</footer>
+</body>
+</html>

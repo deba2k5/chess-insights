@@ -1,5 +1,6 @@
 'use client';
 import { Fragment, useEffect, useMemo, useState } from 'react';
+import VisitorCount from '@/components/VisitorCount';
 import Avatar from '@/components/Avatar';
 import BoardPicker from '@/components/BoardPicker';
 import Showcase from '@/components/Showcase';
@@ -344,6 +345,7 @@ export default function Home() {
           <a href="/engine/Copying.txt" target="_blank">GPLv3 licence</a> · Opening names from{' '}
           <a href="https://github.com/lichess-org/chess-openings" target="_blank" rel="noreferrer">lichess-org</a> · Not affiliated
           with Chess.com or Lichess
+          <VisitorCount />
         </footer>
       </main>
 

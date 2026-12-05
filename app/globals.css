@@ -591,6 +591,9 @@ table.grades tr.phase td:first-child { color: var(--muted); }
 [data-board='ocean'] { --sq-dark: #6b8fb5; --sq-light: #e3eaf2; }
 [data-board='violet'] { --sq-dark: #6f68a6; --sq-light: #e7e4f4; }
 .board-picker { display: flex; align-items: center; gap: 8px; margin: 12px 6px 0; }
+.visitor-count { display: flex; align-items: center; gap: 6px; width: fit-content; margin-top: 10px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); }
+.visitor-count svg { color: var(--accent); }
+.visitor-count b { color: var(--accent-text); font-weight: 600; font-variant-numeric: tabular-nums; }
 .foot-crest { display: block; width: 92px; height: auto; margin: 0 auto 14px; opacity: 0.55; }
 .board-picker span { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #6f685c; margin-right: auto; }
 .board-picker button { width: 26px; height: 26px; min-height: 0; padding: 0; border-radius: 8px; border: 2px solid transparent; background-size: 13px 13px !important; }

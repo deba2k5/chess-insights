@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1600px; height: 900px; background: #0c0b09; color: #f1ece2;
+    font-family: 'Segoe UI', system-ui, sans-serif; padding: 50px 64px; position: relative; overflow: hidden;
+    background-image: radial-gradient(ellipse 900px 500px at 62% 58%, rgba(226,196,140,.07), transparent 70%);
+  }
+  header { display: flex; align-items: center; gap: 22px; }
+  header img { height: 84px; }
+  h1 { font-family: Georgia, serif; font-size: 50px; font-weight: 600; color: #e2c48c; }
+  header p { color: #a59a88; font-size: 22px; margin-top: 2px; }
+
+  .stage { position: absolute; left: 64px; right: 64px; top: 190px; height: 560px; }
+  .card { position: absolute; background: #1d1a16; border: 1.5px solid #3a332a; border-radius: 20px; padding: 22px 24px; text-align: center; }
+  .card .ico { font-size: 46px; line-height: 1; margin-bottom: 10px; }
+  .card h3 { font-size: 25px; font-weight: 650; }
+  .card p { color: #a59a88; font-size: 18px; margin-top: 6px; line-height: 1.35; }
+
+  .you { left: 0; top: 180px; width: 220px; height: 200px; }
+  .apis { left: 300px; top: 170px; width: 240px; height: 220px; border-style: dashed; border-color: #5a6f86; background: #141a20; }
+  .apis h3 { color: #6ea8d8; }
+
+  .browser { position: absolute; left: 620px; top: 0; width: 852px; height: 560px; border: 2px solid #b8925a; border-radius: 26px; background: rgba(21,19,15,.9); }
+  .browser .label { position: absolute; top: -17px; left: 30px; background: #0c0b09; padding: 0 14px; color: #e2c48c; font-weight: 700; font-size: 18px; letter-spacing: 2px; text-transform: uppercase; }
+  .browser .badge { position: absolute; top: -17px; right: 30px; background: #1d2a18; border: 1.5px solid #4d6a44; color: #8fbf7a; padding: 3px 16px; border-radius: 99px; font-weight: 700; font-size: 16px; letter-spacing: 1px; }
+
+  .engine { left: 30px; top: 50px; width: 370px; height: 190px; background: #1f1810; border-color: #7a5b33; }
+  .engine h3 { color: #e2c48c; }
+  .grades { left: 460px; top: 50px; width: 362px; height: 190px; }
+  .chips { display: flex; justify-content: center; gap: 7px; margin-top: 12px; }
+  .chip { width: 40px; height: 40px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 17px; }
+  .store { left: 460px; top: 320px; width: 362px; height: 190px; background: #151b13; border-color: #4d6a44; }
+  .store h3 { color: #8fbf7a; }
+  .out { left: 30px; top: 320px; width: 370px; height: 190px; text-align: left; padding: 18px 26px; }
+  .out h3 { text-align: center; margin-bottom: 8px; }
+  .out ul { list-style: none; font-size: 18px; color: #d9d1c2; columns: 2; column-gap: 18px; }
+  .out li { margin: 5px 0; break-inside: avoid; }
+  .out li::before { content: '♟ '; color: #b8925a; }
+
+  svg.wires { position: absolute; z-index: 2; left: 0; top: 0; width: 1472px; height: 560px; overflow: visible; }
+  .n { position: absolute; z-index: 3; width: 38px; height: 38px; border-radius: 50%; background: #e2c48c; color: #1d1609; font-weight: 800; font-size: 20px; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 5px #0c0b09; }
+
+  footer { position: absolute; bottom: 42px; left: 64px; right: 64px; display: flex; justify-content: space-between; align-items: center; color: #a59a88; font-size: 21px; }
+  footer b { color: #e2c48c; font-weight: 600; }
+  .pills { display: flex; gap: 12px; }
+  .pill { border: 1px solid #3a332a; border-radius: 99px; padding: 6px 16px; font-size: 18px; }
+</style>
+</head>
+<body>
+<header>
+  <img src="logo-ink.png" alt="">
+  <div>
+    <h1>How Chess Insights works</h1>
+    <p>Everything happens inside your browser</p>
+  </div>
+</header>
+
+<div class="stage">
+
+
+  <div class="card you"><div class="ico">👤</div><h3>You</h3><p>type your username</p></div>
+  <div class="card apis"><div class="ico">🌐</div><h3>Chess.com &amp; Lichess</h3><p>your games, from their public APIs</p></div>
+
+  <div class="browser">
+    <span class="label">Your browser</span>
+    <span class="badge">🔒 NO SERVER</span>
+    <div class="card engine"><div class="ico">⚙️</div><h3>Stockfish engine</h3><p>checks every position of every game</p></div>
+    <div class="card grades"><h3>Every move graded</h3>
+      <div class="chips">
+        <span class="chip" style="background:#1bada6">!!</span><span class="chip" style="background:#5c8bb0">!</span><span class="chip" style="background:#81b64c">★</span><span class="chip" style="background:#a88865">≡</span><span class="chip" style="background:#d28e05">?!</span><span class="chip" style="background:#e3607f">✕</span><span class="chip" style="background:#eb6263">??</span>
+      </div>
+      <p>Brilliant to Blunder, plus accuracy</p></div>
+    <div class="card store"><div class="ico">💾</div><h3>Saved on your device</h3><p>nothing is uploaded, ever</p></div>
+    <div class="card out"><h3>What you get</h3>
+      <ul><li>Game review</li><li>Your rating</li><li>Openings</li><li>Patterns</li><li>Training</li><li>Opponent bot</li></ul></div>
+  </div>
+
+  <svg class="wires">
+    <defs><marker id="h" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e2c48c"/></marker></defs>
+    <g stroke="#e2c48c" stroke-width="3.5" fill="none" marker-end="url(#h)">
+      <line x1="226" y1="280" x2="292" y2="280"/>
+      <path d="M546,280 L590,280 L590,145 L642,145"/>
+      <line x1="1026" y1="145" x2="1072" y2="145"/>
+      <line x1="1255" y1="246" x2="1255" y2="312"/>
+      <line x1="1074" y1="415" x2="1028" y2="415"/>
+    </g>
+  </svg>
+  <div class="n" style="left:240px;top:236px">1</div>
+  <div class="n" style="left:571px;top:192px">2</div>
+  <div class="n" style="left:1030px;top:96px">3</div>
+  <div class="n" style="left:1272px;top:262px">4</div>
+  <div class="n" style="left:1032px;top:366px">5</div>
+</div>
+
+<footer>
+  <span><b>chess-insights-beta.vercel.app</b> · free · no sign-up</span>
+  <span class="pills"><span class="pill">1 Connect</span><span class="pill">2 Fetch</span><span class="pill">3 Analyse</span><span class="pill">4 Save</span><span class="pill">5 Explore</span></span>
+</footer>
+</body>
+</html>
