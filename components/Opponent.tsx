@@ -13,7 +13,7 @@ import ScoutReport from './ScoutReport';
 
 const VIEWS = ['Weaknesses', 'Practice', 'Mistakes and traps', 'Opening explorer'] as const;
 
-export default function Opponent({ analyses, analyzer }: { analyses: Map<string, GameAnalysis>; analyzer: Analyzer }) {
+export default function Opponent({ analyses, analyzer, onTrain }: { analyses: Map<string, GameAnalysis>; analyzer: Analyzer; onTrain?: () => void }) {
   const [site, setSite] = useState<Site>('chesscom');
   const [username, setUsername] = useState('');
   const [limit, setLimit] = useState(300);
@@ -63,6 +63,12 @@ export default function Opponent({ analyses, analyzer }: { analyses: Map<string,
           <span className="muted">{status}</span>
         </form>
         <p className="muted">For preparation before a game. Never use it while a game is in progress.</p>
+        {onTrain && !account && (
+          <p className="goal-link">
+            Training for a rating target instead? <button className="link" onClick={onTrain}>Set a rating goal</button> and practise
+            against a bot at your target level.
+          </p>
+        )}
         {account && (
           <>
             <ProfileHeader site={account.site} username={account.username} />

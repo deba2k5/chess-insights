@@ -14,6 +14,7 @@ import Progress from '@/components/Progress';
 import RepertoireCheck from '@/components/RepertoireCheck';
 import Training from '@/components/Training';
 import { GRADES_VERSION, upgrade, type GameAnalysis } from '@/lib/analysis';
+import { useDaily } from '@/lib/daily';
 import { loadBook } from '@/lib/openings';
 import { loadAccounts, loadAnalyses, removeAccount, saveAccount, saveAnalysis } from '@/lib/store';
 import { importAccount } from '@/lib/sync';
@@ -44,7 +45,7 @@ const SUBTITLE: Record<Tab, string> = {
   Patterns: 'Mistakes you repeat, and traps worth knowing',
   Progress: 'Are you blundering less?',
   Repertoire: 'Where your games leave your chosen lines',
-  Training: 'Puzzles made from your own mistakes',
+  Training: 'Daily puzzles, rating goals and a bot to train against',
   Opponent: 'Prepare before you play',
 };
 const ICONS: Record<Tab, string> = {
@@ -181,6 +182,8 @@ export default function Home() {
   }
 
   const analyzer = useAnalyzer(onAnalyzed);
+  const { streak } = useDaily();
+  const flame = (t: Tab) => t === 'Training' && streak > 0 && <span className="nav-streak" aria-label={`${streak} day streak`}>🔥{streak}</span>;
 
   const hasData = accounts.length > 0;
   const filtered = tab !== 'Dashboard' && tab !== 'Opponent';
@@ -237,6 +240,7 @@ export default function Home() {
             <button className={t === tab && hasData ? 'active' : ''} disabled={!hasData} onClick={() => setTab(t)}>
               <Icon path={ICONS[t]} />
               {t}
+              {flame(t)}
             </button>
             </Fragment>
           ))}
@@ -332,11 +336,11 @@ export default function Home() {
             {tab === 'Patterns' && <Patterns games={games} analyses={analyses} analyzer={analyzer} />}
             {tab === 'Progress' && <Progress games={games} analyses={analyses} analyzer={analyzer} />}
             {tab === 'Repertoire' && <RepertoireCheck games={games} analyses={analyses} />}
-            {tab === 'Training' && <Training games={games} analyses={analyses} analyzer={analyzer} />}
+            {tab === 'Training' && <Training accounts={accounts} games={games} analyses={analyses} analyzer={analyzer} />}
             </div>
             {/* stays mounted so a loaded opponent survives tab changes */}
             <div hidden={tab !== 'Opponent'}>
-              <Opponent analyses={analyses} analyzer={analyzer} />
+              <Opponent analyses={analyses} analyzer={analyzer} onTrain={() => go('Training')} />
             </div>
           </>
         )}
@@ -375,6 +379,7 @@ export default function Home() {
               <button key={p.tab} className={p.tab === tab && !more ? 'active' : ''} onClick={() => go(p.tab)}>
                 <Icon path={ICONS[p.tab]} />
                 {p.label}
+                {flame(p.tab)}
               </button>
             ))}
             <button className={more || SECONDARY.includes(tab) ? 'active' : ''} aria-expanded={more} onClick={() => setMore(!more)}>

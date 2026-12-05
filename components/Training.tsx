@@ -5,15 +5,19 @@ import { Chessboard } from 'react-chessboard';
 import { BOARD } from '@/lib/theme';
 import { isError, type GameAnalysis } from '@/lib/analysis';
 import type { Analyzer } from '@/lib/useAnalyzer';
-import type { Game } from '@/lib/types';
+import type { Account, Game } from '@/lib/types';
 import AnalyzeButtons from './AnalyzeButtons';
+import DailyTraining from './DailyTraining';
+import GoalCoach from './GoalCoach';
 import { gameTitle } from './Review';
 
 export default function Training({
+  accounts,
   games,
   analyses,
   analyzer,
 }: {
+  accounts: Account[];
   games: Game[];
   analyses: Map<string, GameAnalysis>;
   analyzer: Analyzer;
@@ -69,9 +73,14 @@ export default function Training({
     }
   }
 
+  const everyGame = accounts.flatMap((a) => a.games);
+
   return (
+    <>
+    <DailyTraining games={everyGame} analyses={analyses} analyzer={analyzer} />
+    <GoalCoach accounts={accounts} analyses={analyses} analyzer={analyzer} />
     <section className="card">
-      <h2>Puzzles from your own mistakes</h2>
+      <h2>All puzzles from your mistakes</h2>
       <AnalyzeButtons analyzer={analyzer} analyses={analyses} choices={[{ label: '5 recent games', games: games.filter((g) => !analyses.has(g.id)).slice(0, 5) }]} />
       {puzzle ? (
         <div className="split" style={{ marginTop: 14 }}>
@@ -107,5 +116,6 @@ export default function Training({
         <p className="muted">No puzzles yet. Analyze some games first.</p>
       )}
     </section>
+    </>
   );
 }

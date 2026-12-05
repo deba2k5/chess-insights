@@ -34,11 +34,21 @@ export default function Practice({
   account,
   analyses,
   start,
+  rating: fixedRating,
+  name,
+  about,
 }: {
   account: Account;
   analyses: Map<string, GameAnalysis>;
   start: Start;
+  /** Play at this rating instead of the median of the account's games. */
+  rating?: number;
+  /** The bot's name; defaults to "<username> bot". */
+  name?: string;
+  /** Replaces the "How this bot plays" description. */
+  about?: string;
 }) {
+  const botName = name ?? `${account.username} bot`;
   const [you, setYou] = useState<Color>(start.youPlay);
   const [line, setLine] = useState<string[]>(start.moves);
   const [moves, setMoves] = useState<string[]>(start.moves);
@@ -63,7 +73,7 @@ export default function Practice({
   const asked = useRef('');
   const theirs: Color = you === 'white' ? 'black' : 'white';
 
-  const rating = useMemo(() => median(account.games.slice(0, 100).map((g) => g.myRating)), [account]);
+  const rating = useMemo(() => fixedRating ?? median(account.games.slice(0, 100).map((g) => g.myRating)), [account, fixedRating]);
   const book = useMemo(() => buildBook(account.games, theirs), [account, theirs]);
   const style = useMemo(() => buildStyle(account.games, theirs), [account, theirs]);
   const rates = errorRates(account.games, analyses, rating);
@@ -277,7 +287,7 @@ export default function Practice({
       result: resigned ? 'loss' : chess.isCheckmate() ? (theirTurn ? 'win' : 'loss') : 'draw',
       myRating: rating,
       oppRating: rating,
-      oppName: `${account.username} bot`,
+      oppName: botName,
       moves,
       clocks: moves.map(() => null),
       baseSeconds: 0,
@@ -308,14 +318,14 @@ export default function Practice({
     <>
       <section className="card practice">
         <div className="row practice-head">
-          <Avatar site={account.site} username={account.username} />
-          <h2 style={{ margin: 0 }}>Practice against a {account.username} bot</h2>
+          {!name && <Avatar site={account.site} username={account.username} />}
+          <h2 style={{ margin: 0 }}>Practice against {name ? 'the' : 'a'} {botName}</h2>
         </div>
         <details className="about">
         <summary>How this bot plays</summary>
         <p className="muted">
-          It plays their real moves while the position is in their games, then Stockfish shaped by their habits and
-          rating ({rating}). It is an imitation, not the person.
+          {about ??
+            `It plays their real moves while the position is in their games, then Stockfish shaped by their habits and rating (${rating}). It is an imitation, not the person.`}
         </p>
         <p>
           <span className="chip">Mistakes: opening {percent(rates.opening)}</span>{' '}
@@ -356,7 +366,7 @@ export default function Practice({
 
         <div className="split play">
           <div className="match">
-            <PlayerStrip name={`${account.username} bot`} color={theirs} taken={captured[theirs]} lead={theirs === 'white' ? captured.lead : -captured.lead} />
+            <PlayerStrip name={botName} color={theirs} taken={captured[theirs]} lead={theirs === 'white' ? captured.lead : -captured.lead} />
             <div className="match-row">
               <WinBar chance={odds} bottom={you} />
               <div className="board">

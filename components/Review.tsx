@@ -16,6 +16,7 @@ import { useExplorer } from '@/lib/useExplorer';
 import Avatar from './Avatar';
 import { Grade, GRADE, phrase } from './Grade';
 import { markedSquares, PlayerStrip, WinBar } from './MatchParts';
+import ShareButton from './ShareButton';
 
 export const gameTitle = (g: Game) =>
   `${new Date(g.date).toLocaleDateString()} · ${SITE_NAME[g.site]} ${g.timeClass} · ${g.result} as ${g.color} vs ${g.oppName} (${g.oppRating})`;
@@ -280,6 +281,19 @@ export default function Review({
       <div className="row review-head">
         {game.url && <Avatar key={game.oppName} site={game.site} username={game.oppName} />}
         <h2>{game.url ? gameTitle(game) : `Practice game as ${game.color} vs ${game.oppName}`}</h2>
+        {analysis && game.url && (
+          <ShareButton
+            label="Share game"
+            className="push-right"
+            filename={`chess-insights-game-${game.id.split('/').pop()}`}
+            make={() => import('@/lib/cards').then((m) => m.gameCard({ game, analysis, gameRating: mine.rating, accuracy: mine.accuracy }))}
+            text={[
+              mine.accuracy !== null ? `${mine.accuracy.toFixed(1)}% accuracy` : '',
+              mine.rating !== null ? `played like a ${mine.rating}` : '',
+              (() => { const n = analysis.moves.filter((m) => m.color === game.color && m.label === 'brilliant').length; return n ? `${n} Brilliant move${n > 1 ? 's' : ''} !!` : ''; })(),
+            ].filter(Boolean).join(' · ') + ` in my ${game.timeClass} game ♟️ Reviewed free on Chess Insights`}
+          />
+        )}
       </div>
       <p className="muted">
         {game.opening ?? 'Unclassified opening'} · ended by {game.termination}

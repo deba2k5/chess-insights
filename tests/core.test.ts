@@ -265,3 +265,43 @@ describe('rating estimates', () => {
     expect(ratingOutlook([], new Map(), null).expected).toBeNull();
   });
 });
+
+import { gamesToReach, pointsPerGame } from '../lib/goal';
+import { dailyPuzzles, dayKey, liveStreak, type Puzzle } from '../lib/daily';
+
+describe('rating goal', () => {
+  it('needs more games for a bigger climb, and none when already there', () => {
+    const near = gamesToReach(400, 500, 700, 8)!;
+    const far = gamesToReach(400, 600, 700, 8)!;
+    expect(near).toBeGreaterThan(0);
+    expect(far).toBeGreaterThan(near);
+    expect(gamesToReach(600, 600, 700, 8)).toBe(0);
+  });
+  it('cannot pass the level you play at', () => {
+    expect(gamesToReach(400, 600, 550, 8)).toBeNull();
+  });
+  it('climbs faster when the rating moves more per game', () => {
+    expect(gamesToReach(400, 600, 650, 16)!).toBeLessThan(gamesToReach(400, 600, 650, 8)!);
+  });
+  it('reads points per game from the rating history', () => {
+    const games = [400, 410, 402, 411, 419, 410].map((myRating, i) => ({ myRating, date: i }) as never);
+    expect(pointsPerGame(games)).toBe(9);
+  });
+});
+
+describe('daily training', () => {
+  const puzzles = Array.from({ length: 20 }, (_, i) => ({ id: `p${i}`, game: { date: i } }) as unknown as Puzzle);
+  it('picks the same five all day and different ones the next day', () => {
+    const today = dailyPuzzles(puzzles, '2026-12-06').map((p) => p.id);
+    expect(today).toHaveLength(5);
+    expect(new Set(today).size).toBe(5);
+    expect(dailyPuzzles(puzzles, '2026-12-06').map((p) => p.id)).toEqual(today);
+    expect(dailyPuzzles(puzzles, '2026-12-07').map((p) => p.id)).not.toEqual(today);
+  });
+  it('keeps a streak through yesterday and drops it after a missed day', () => {
+    const now = new Date(2026, 11, 6, 12).getTime();
+    const state = { day: dayKey(now), solved: [], streak: 4, best: 4, lastComplete: dayKey(now, -1) };
+    expect(liveStreak(state, now)).toBe(4);
+    expect(liveStreak({ ...state, lastComplete: dayKey(now, -2) }, now)).toBe(0);
+  });
+});

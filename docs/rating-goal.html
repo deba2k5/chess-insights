@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1600px; height: 900px; background: #0c0b09; color: #f1ece2; position: relative; overflow: hidden;
+    font-family: 'Segoe UI', system-ui, sans-serif; padding: 44px 64px;
+    background-image: radial-gradient(ellipse 900px 520px at 60% 45%, rgba(226,196,140,.07), transparent 70%);
+  }
+  header { display: flex; align-items: center; gap: 22px; }
+  header img { height: 80px; }
+  h1 { font-family: Georgia, serif; font-size: 48px; font-weight: 600; color: #e2c48c; }
+  header p { color: #a59a88; font-size: 21px; margin-top: 2px; }
+  .new { margin-left: auto; align-self: flex-start; margin-top: 8px; background: linear-gradient(135deg, #ff8c32, #e2c48c); color: #1d1609; font-weight: 800; font-size: 17px; letter-spacing: 2px; padding: 8px 18px; border-radius: 99px; }
+
+  .stage { position: absolute; left: 64px; top: 168px; width: 1472px; height: 460px; }
+  .card { position: absolute; background: #1d1a16; border: 1.5px solid #3a332a; border-radius: 20px; padding: 20px 24px; }
+  .card .ico { font-size: 40px; line-height: 1; margin-bottom: 8px; }
+  .card h3 { font-size: 24px; font-weight: 650; }
+  .card p { color: #a59a88; font-size: 18px; margin-top: 6px; line-height: 1.35; }
+
+  .goal { left: 0; top: 80px; width: 300px; height: 300px; text-align: center; border-color: #b8925a; background: #221c13; }
+  .goal .big { font-family: Georgia, serif; font-size: 52px; color: #e2c48c; margin: 10px 0 4px; font-weight: 600; }
+  .goal .big span { color: #f1ece2; font-size: 40px; padding: 0 6px; }
+  .goal .when { display: inline-block; margin-top: 8px; border: 1px solid #5a4a33; border-radius: 99px; padding: 4px 14px; color: #efd9a7; font-size: 17px; }
+
+  .coach { left: 380px; top: 80px; width: 330px; height: 300px; }
+  .coach ul { list-style: none; margin-top: 12px; color: #d9d1c2; font-size: 18px; }
+  .coach li { margin: 7px 0; padding-left: 26px; position: relative; }
+  .coach li::before { content: '♟'; position: absolute; left: 2px; color: #b8925a; }
+
+  .out { left: 800px; width: 672px; height: 124px; display: flex; align-items: center; gap: 20px; padding: 16px 24px; }
+  .out .ico { font-size: 42px; margin: 0; }
+  .out h3 { font-size: 23px; }
+  .out p { margin-top: 3px; font-size: 18px; }
+  .out b { color: #efd9a7; font-weight: 650; }
+  .o1 { top: 0; }
+  .o2 { top: 168px; }
+  .o3 { top: 336px; border-color: #7a5b33; background: #1f1810; }
+
+  .stat { margin-left: auto; text-align: right; }
+  .stat b { display: block; font-family: Georgia, serif; font-size: 42px; color: #e2c48c; line-height: 1; }
+  .stat small { color: #a59a88; font-size: 15px; }
+
+  svg.wires { position: absolute; left: 0; top: 0; width: 1472px; height: 460px; overflow: visible; z-index: 2; }
+
+  .daily { position: absolute; left: 64px; right: 64px; top: 664px; height: 128px; border-radius: 22px; padding: 0 30px; display: flex; align-items: center; gap: 28px;
+    background: linear-gradient(135deg, rgba(255,140,50,.18), rgba(226,196,140,.05)); border: 1.5px solid rgba(255,150,60,.45); }
+  .daily .fire { font-size: 64px; line-height: 1; }
+  .daily h3 { font-size: 28px; font-weight: 700; }
+  .daily p { color: #c9bfae; font-size: 19px; margin-top: 2px; }
+  .dots { display: flex; gap: 10px; margin-left: auto; }
+  .dot { width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; background: #2f6b3a; border: 2px solid #4f9a5c; color: #fff; }
+  .dot.todo { background: #1d1a16; border-color: #e2c48c; color: #efd9a7; }
+  .streak { text-align: center; padding-left: 26px; border-left: 1px solid rgba(255,150,60,.35); }
+  .streak b { display: block; font-family: Georgia, serif; font-size: 48px; color: #ffb35c; line-height: 1; }
+  .streak small { color: #c9bfae; font-size: 16px; }
+
+  footer { position: absolute; bottom: 34px; left: 64px; right: 64px; display: flex; justify-content: space-between; color: #a59a88; font-size: 20px; }
+  footer b { color: #e2c48c; font-weight: 600; }
+</style>
+</head>
+<body>
+<header>
+  <img src="logo-ink.png" alt="">
+  <div>
+    <h1>Train for your rating goal</h1>
+    <p>Set a target. Get a plan built from your own games.</p>
+  </div>
+  <span class="new">NEW</span>
+</header>
+
+<div class="stage">
+  <div class="card goal">
+    <div class="ico">🎯</div>
+    <h3>Set your goal</h3>
+    <div class="big">665<span>→</span>850</div>
+    <span class="when">in 1 month · blitz</span>
+  </div>
+
+  <div class="card coach">
+    <div class="ico">🧠</div>
+    <h3>The coach reads your games</h3>
+    <ul>
+      <li>how fast your rating moves</li>
+      <li>the level you really play at</li>
+      <li>where your mistakes happen</li>
+      <li>openings that cost you</li>
+    </ul>
+  </div>
+
+  <div class="card out o1">
+    <div class="ico">📊</div>
+    <div><h3>How many games it takes</h3><p>Rated games needed and <b>how many per day</b></p></div>
+    <div class="stat"><b>49</b><small>games · 2 a day</small></div>
+  </div>
+  <div class="card out o2">
+    <div class="ico">🔍</div>
+    <div><h3>What to fix first</h3><p><b>Middlegame:</b> 45% of my mistakes · <b>Scotch as Black:</b> 29% score</p></div>
+  </div>
+  <div class="card out o3">
+    <div class="ico">🤖</div>
+    <div><h3>Train vs a bot at your target level</h3><p>Plays the moves <b>your real opponents</b> chose, at <b>850 strength</b></p></div>
+  </div>
+
+  <svg class="wires">
+    <defs><marker id="h" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e2c48c"/></marker></defs>
+    <g stroke="#e2c48c" stroke-width="3.5" fill="none" marker-end="url(#h)">
+      <line x1="306" y1="230" x2="372" y2="230"/>
+      <path d="M716,230 L752,230 L752,62 L792,62"/>
+      <line x1="716" y1="230" x2="792" y2="230"/>
+      <path d="M716,230 L752,230 L752,398 L792,398"/>
+    </g>
+  </svg>
+</div>
+
+<div class="daily">
+  <div class="fire">🔥</div>
+  <div>
+    <h3>Daily 5</h3>
+    <p>Five positions from your own mistakes, every day. Solve all five to keep the streak.</p>
+  </div>
+  <div class="dots"><span class="dot">✓</span><span class="dot">✓</span><span class="dot">✓</span><span class="dot">✓</span><span class="dot todo">5</span></div>
+  <div class="streak"><b>12</b><small>day streak</small></div>
+</div>
+
+<footer>
+  <span><b>chess-insights-beta.vercel.app</b> · free · no sign-up</span>
+  <span>Chess.com + Lichess</span>
+</footer>
+</body>
+</html>

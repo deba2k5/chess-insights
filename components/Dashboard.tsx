@@ -8,6 +8,7 @@ import { breakdown, summarize } from '@/lib/stats';
 import { TIME_CLASSES, type Account, type Game, type TimeClass } from '@/lib/types';
 import ProfileHeader from './ProfileHeader';
 import { pct, RecordTable } from './Wdl';
+import ShareButton from './ShareButton';
 
 const COLORS: Record<TimeClass, string> = {
   bullet: '#338ced',
@@ -225,7 +226,15 @@ export default function Dashboard({
         return (
           <div key={account.site}>
             <section className="card banner">
-              <ProfileHeader site={account.site} username={account.username} />
+              <div className="banner-top">
+                <ProfileHeader site={account.site} username={account.username} />
+                <ShareButton
+                  label="Share my month"
+                  filename="chess-insights-month"
+                  make={() => import('@/lib/cards').then((m) => m.monthCard(m.monthSummary(account.games, analyses, account.username)))}
+                  text="My last 30 days of chess 📈 Monthly report from Chess Insights"
+                />
+              </div>
               <div className="tiles">
                 {cards.map(({ timeClass, rating, games }, i) => {
                   const { outlook } = outlooks[i];
