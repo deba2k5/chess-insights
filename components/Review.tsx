@@ -17,6 +17,7 @@ import Avatar from './Avatar';
 import { Grade, GRADE, phrase } from './Grade';
 import { markedSquares, PlayerStrip, WinBar } from './MatchParts';
 import ShareButton from './ShareButton';
+import { explainMove } from '@/lib/explain';
 
 export const gameTitle = (g: Game) =>
   `${new Date(g.date).toLocaleDateString()} · ${SITE_NAME[g.site]} ${g.timeClass} · ${g.result} as ${g.color} vs ${g.oppName} (${g.oppRating})`;
@@ -45,14 +46,6 @@ const StepIcon = ({ d }: { d: string }) => (
 );
 const average = (moves: MoveReview[]) => (moves.length ? moves.reduce((s, m) => s + m.accuracy, 0) / moves.length : null);
 
-function explain(move: MoveReview) {
-  if (move.label === 'brilliant') return 'A sacrifice that works: the material given up comes back with interest.';
-  if (move.label === 'great') return 'The only good move here: every alternative was much worse.';
-  if (move.label === 'best') return "The engine's top choice.";
-  if (move.label === 'book') return 'Opening theory: a well-known move in this position.';
-  if (move.label === 'miss') return `Your opponent had just erred and this let it go.${move.bestSan ? ` ${move.bestSan} would have punished it.` : ''}`;
-  return move.bestSan ? `Best was ${move.bestSan}.` : '';
-}
 
 /**
  * White's winning chance over the game, with key moves marked. Memoized: the current move is an
@@ -196,6 +189,7 @@ export default function Review({
   const evaluation = analysis?.evals[ply];
   const played = ply > 0 ? analysis?.moves[ply - 1] : undefined;
   const bestNext = analysis?.moves[ply]?.bestSan;
+  const why = useMemo(() => (analysis && ply > 0 ? explainMove(analysis, ply - 1, you) : undefined), [analysis, ply, you]);
   // What the board shows: the game, or the tip of the line you are trying.
   const shownFen = tip?.fen ?? positions[ply];
   const shownEval = tip ? explorer.evalOf(tip.fen) : evaluation;
@@ -426,9 +420,15 @@ export default function Review({
                     </div>
                     <p>
                       {played.color === you ? 'Your move. ' : `${game.oppName}'s move. `}
-                      {explain(played)}
-                      {bestNext && <span className="muted"> Best next (arrow): {bestNext}.</span>}
+                      {why?.text}
                     </p>
+                    {why?.swing && Math.abs(why.swing[0] - why.swing[1]) >= 3 && (
+                      <p className="swing">
+                        {played.color === you ? 'Your' : 'Their'} winning chance{' '}
+                        <b>{why.swing[0]}%</b> → <b className={why.swing[1] < why.swing[0] ? 'down' : 'up'}>{why.swing[1]}%</b>
+                      </p>
+                    )}
+                    {bestNext && <p className="muted">Best next (arrow): {bestNext}.</p>}
                     <p className="muted explore-hint">Drag a piece to try a different move here.</p>
                   </>
                 ) : (
@@ -514,6 +514,7 @@ export default function Review({
                             <b>{moveNumber(m.ply)} {m.san}</b> {GRADE[m.label].name.toLowerCase()}
                           </span>
                           <small>{m.color === you ? 'you' : game.oppName}</small>
+                          <em className="moment-why">{explainMove(analysis, m.ply, you).text}</em>
                         </button>
                       ))}
                     </div>

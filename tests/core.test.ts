@@ -305,3 +305,36 @@ describe('daily training', () => {
     expect(liveStreak({ ...state, lastComplete: dayKey(now, -2) }, now)).toBe(0);
   });
 });
+
+import { Chess as ExplainChess } from 'chess.js';
+import { explainMove } from '../lib/explain';
+
+/** A hand-made analysis: SAN moves, the evaluation after each ply, and labels. */
+function fakeAnalysis(sans: string[], evals: { cp?: number; mate?: number; best?: string }[], labels: string[]) {
+  const chess = new ExplainChess();
+  const moves = sans.map((san, i) => {
+    const fenBefore = chess.fen();
+    const m = chess.move(san);
+    return { ply: i, san, color: m.color === 'w' ? 'white' : 'black', fenBefore, uci: m.from + m.to, best: evals[i].best, label: labels[i], accuracy: 50 };
+  });
+  return { gameId: 't', depth: 10, version: 3, evals, moves } as never;
+}
+
+describe('move explanations', () => {
+  it('names the hanging piece and the move that wins it', () => {
+    const a = fakeAnalysis(
+      ['e4', 'e5', 'Nf3', 'Qg5'],
+      [{ cp: 30, best: 'e2e4' }, { cp: 30, best: 'e7e5' }, { cp: 30, best: 'g1f3' }, { cp: 30, best: 'b8c6' }, { cp: 900, best: 'f3g5' }],
+      ['best', 'best', 'best', 'blunder'],
+    );
+    expect(explainMove(a, 3).text).toBe('Qg5 puts your queen where it can be taken: Nxg5 wins it. Better was Nc6.');
+  });
+  it('spots an allowed mate', () => {
+    const a = fakeAnalysis(
+      ['e4', 'e5', 'Qh5', 'Nc6', 'Bc4', 'Nf6'],
+      [{ cp: 30 }, { cp: 30 }, { cp: 30 }, { cp: 0 }, { cp: 30 }, { cp: 30, best: 'g7g6' }, { mate: 1, best: 'h5f7' }],
+      ['best', 'best', 'good', 'best', 'good', 'blunder'],
+    );
+    expect(explainMove(a, 5).text).toBe('Nf6 allows a forced mate in 1, starting with Qxf7#. Better was g6.');
+  });
+});

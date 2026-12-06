@@ -10,6 +10,7 @@ import AnalyzeButtons from './AnalyzeButtons';
 import DailyTraining from './DailyTraining';
 import GoalCoach from './GoalCoach';
 import { gameTitle } from './Review';
+import { puzzleWhy } from '@/lib/explain';
 
 export default function Training({
   accounts,
@@ -66,7 +67,8 @@ export default function Training({
         return false;
       }
       setSolved(chess.fen());
-      setMessage(`Correct: ${played.san}. In the game you played ${puzzle.move.san}.`);
+      const analysis = analyses.get(puzzle.game.id);
+      setMessage(`Correct: ${played.san}. In the game you played ${puzzle.move.san}.${analysis ? ` ${puzzleWhy(analysis, puzzle.move.ply)}` : ''}`);
       return true;
     } catch {
       return false;

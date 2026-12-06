@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { isError, type GameAnalysis, type MoveReview } from './analysis';
+import { puzzleWhy } from './explain';
 import type { Game } from './types';
 
 /** One position from your own games where you went wrong. */
@@ -8,6 +9,8 @@ export interface Puzzle {
   id: string;
   game: Game;
   move: MoveReview;
+  /** Why the move played was wrong; worked out when a puzzle is shown. */
+  why: () => string;
 }
 
 export const DAILY_COUNT = 5;
@@ -102,7 +105,7 @@ export function allPuzzles(games: Game[], analyses: Map<string, GameAnalysis>): 
   return games.flatMap((game) =>
     (analyses.get(game.id)?.moves ?? [])
       .filter((m) => m.color === game.color && m.best && isError(m.label))
-      .map((move) => ({ id: `${game.id}:${move.ply}`, game, move })),
+      .map((move) => ({ id: `${game.id}:${move.ply}`, game, move, why: () => puzzleWhy(analyses.get(game.id)!, move.ply) })),
   );
 }
 

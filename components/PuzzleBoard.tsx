@@ -26,7 +26,7 @@ export default function PuzzleBoard({ puzzle, onSolved, solvedBefore }: { puzzle
         return false;
       }
       setSolved(chess.fen());
-      setMessage(`Correct: ${played.san}! In the game you played ${puzzle.move.san}.`);
+      setMessage(`Correct: ${played.san}! In the game you played ${puzzle.move.san}. ${puzzle.why()}`);
       onSolved();
       return true;
     } catch {
@@ -74,7 +74,7 @@ export default function PuzzleBoard({ puzzle, onSolved, solvedBefore }: { puzzle
           {message || (solvedBefore ? 'Already solved today. Play it again for practice.' : '')}
         </p>
         {!solved && (
-          <button onClick={() => { setShown(true); setMessage(`The answer is ${puzzle.move.bestSan}. Play it on the board to finish.`); }}>
+          <button onClick={() => { setShown(true); setMessage(`The answer is ${puzzle.move.bestSan}. ${puzzle.why()} Play it on the board to finish.`); }}>
             Show answer
           </button>
         )}
